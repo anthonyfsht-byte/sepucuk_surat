@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Petit+Formal+Script&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #f6d9d0;
+    --rose: #c9506b;
+    --deep-rose: #9c3a54;
+    --cream: #fff6ee;
+    --gold: #cd9a5b;
+    --ink: #4a3238;
+  }
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; padding:0; height:100%;
+    font-family: 'Nunito Sans', sans-serif;
+    color: var(--ink);
+    overflow: hidden;
+  }
+  body{
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 20% 20%, #ffe9df 0%, #f3c8c0 45%, #d98c8f 100%);
+    position: relative;
+  }
+
+  /* ambient floating petals */
+  .petal{
+    position:absolute; top:-40px;
+    font-size: 18px;
+    opacity: 0.75;
+    animation: fall linear infinite;
+    pointer-events:none;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.08));
+  }
+  @keyframes fall{
+    0%{ transform: translateY(-10vh) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.8; }
+    100%{ transform: translateY(110vh) translateX(20px) rotate(360deg); opacity:0.2; }
+  }
+
+  .stage{
+    position: relative;
+    width: 340px;
+    max-width: 88vw;
+    perspective: 1400px;
+    z-index: 2;
+  }
+
+  .eyebrow{
+    text-align:center;
+    letter-spacing: 0.35em;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    margin-bottom: 14px;
+    opacity: 0.85;
+  }
+
+  /* Envelope */
+  .envelope{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 2.7;
+    cursor: pointer;
+    filter: drop-shadow(0 18px 30px rgba(120, 40, 60, 0.28));
+  }
+  .env-body{
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, var(--cream), #fbeade);
+    border-radius: 10px;
+    border: 1px solid rgba(156, 58, 84, 0.25);
+    overflow: hidden;
+  }
+  .env-body::before,
+  .env-body::after{
+    content:"";
+    position:absolute; bottom:0;
+    border-bottom: 78px solid #f4dcd2;
+    z-index:1;
+  }
+  .env-body::before{
+    left:0; border-left: 170px solid transparent;
+    width:0; height:0;
+  }
+  .env-body::after{
+    right:0; border-right: 170px solid transparent;
+    width:0; height:0;
+  }
+  .env-flap{
+    position:absolute; top:0; left:0; right:0;
+    height: 62%;
+    background: linear-gradient(160deg, var(--rose), var(--deep-rose));
+    clip-path: polygon(0 0, 100% 0, 50% 78%);
+    transform-origin: top center;
+    transition: transform 0.9s cubic-bezier(.65,-0.15,.35,1.3);
+    z-index: 3;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  }
+  .env-flap::after{
+    content: "♥";
+    position:absolute;
+    left:50%; top: 26%;
+    transform: translate(-50%,-50%);
+    color: var(--gold);
+    font-size: 22px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+  .env-body.open .env-flap{
+    transform: rotateX(180deg);
+    z-index: 0;
+  }
+
+  .letter{
+    position:absolute;
+    left: 6%; right:6%;
+    bottom: 6%;
+    height: 82%;
+    background: var(--cream);
+    border-radius: 6px;
+    box-shadow: 0 -4px 14px rgba(120,40,60,0.15);
+    transform: translateY(6%);
+    transition: transform 0.7s cubic-bezier(.2,.9,.3,1.2) 0.25s;
+    z-index: 2;
+    display:flex; align-items:center; justify-content:center;
+    padding: 20px;
+  }
+  .env-body.open .letter{
+    transform: translateY(-58%);
+    z-index: 4;
+  }
+
+  .letter-icon{
+    font-family: 'Petit Formal Script', cursive;
+    font-size: 26px;
+    color: var(--deep-rose);
+    text-align:center;
+  }
+
+  .prompt-btn{
+    display:block;
+    margin: 22px auto 0;
+    padding: 11px 30px;
+    border: none;
+    border-radius: 999px;
+    background: var(--deep-rose);
+    color: var(--cream);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 8px 18px rgba(156,58,84,0.35);
+  }
+  .prompt-btn:hover{ background: var(--rose); transform: translateY(-2px); }
+  .prompt-btn:active{ transform: translateY(0); }
+  .prompt-btn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 3px; }
+  .stage.opened .prompt-btn{ display:none; }
+
+  /* Reveal card */
+  .card{
+    display:none;
+    background: var(--cream);
+    border-radius: 16px;
+    border: 1px solid rgba(156,58,84,0.18);
+    box-shadow: 0 24px 50px rgba(120,40,60,0.3);
+    padding: 38px 30px 32px;
+    text-align: center;
+    animation: rise 0.7s cubic-bezier(.2,.85,.3,1.15);
+  }
+  .stage.opened .card{ display:block; }
+  .stage.opened .envelope{ display:none; }
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(24px) scale(0.97); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .to-line{
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin: 0 0 6px;
+  }
+  .headline{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin: 0;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+  }
+  .name{
+    font-family: 'Petit Formal Script', cursive;
+    font-size: 44px;
+    color: var(--deep-rose);
+    margin: 6px 0 18px;
+    line-height: 1.1;
+  }
+  .divider{
+    width: 46px; height: 1px;
+    background: var(--gold);
+    margin: 0 auto 18px;
+    opacity: 0.8;
+  }
+  .message{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .sign-off{
+    margin-top: 18px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .petal{ animation: none; display:none; }
+    .env-flap, .letter, .card{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <p class="eyebrow">Sepucuk Surat </p>
+
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka surat ulang tahun">
+    <div class="env-body" id="envBody">
+      <div class="letter"><div class="letter-icon">Untuk bot</div></div>
+      <div class="env-flap"></div>
+    </div>
+  </div>
+
+  <button class="prompt-btn" id="openBtn">Buka Surat</button>
+  <div class="card">
+    <p class="to-line">Selamat Ulang Tahun</p>
+    
+    <p class="name">Bott Sirait</p>
+    <div class="divider"></div>
+    <p class="message">
+      Semoga di usia yang baru ini, kamu senantiasa diberikan kesehatan,
+      kebahagiaan, dan kedamaian hati. dan semoga kedepannya kamu menjadi sosok
+      yang luar biasa dan terus menyebarkan kebaikan bagi orang-orang
+      yang kamu sayangi 
+    </p>
+    <p class="message">
+      Semoga semua impian dan cita-cita yang sedang kamu perjuangkan
+      segera terwujud dengan hasil yang memuaskan bagimu
+    </p>
+    <p class="sign-off">by king futsal anthony</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@4.0.5/tsparticles.confetti.bundle.min.js"></script>
+<script>
+  // ambient floating petals
+  const petalSymbols = ["♡","✿","❀"];
+  const body = document.body;
+  for(let i=0;i<14;i++){
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.textContent = petalSymbols[Math.floor(Math.random()*petalSymbols.length)];
+    p.style.left = Math.random()*100 + "vw";
+    p.style.animationDuration = (8 + Math.random()*8) + "s";
+    p.style.animationDelay = (Math.random()*8) + "s";
+    p.style.fontSize = (12 + Math.random()*14) + "px";
+    p.style.color = Math.random() > 0.5 ? "#c9506b" : "#cd9a5b";
+    body.appendChild(p);
+  }
+
+  const stage = document.getElementById("stage");
+  const envBody = document.getElementById("envBody");
+  const envelope = document.getElementById("envelope");
+  const openBtn = document.getElementById("openBtn");
+
+  function openCard(){
+    if(stage.classList.contains("opened")) return;
+    envBody.classList.add("open");
+    setTimeout(() => {
+      stage.classList.add("opened");
+      if (typeof confetti === "function"){
+        confetti({ particleCount: 120, spread: 75, origin: { y: 0.5 },
+          colors: ["#c9506b","#cd9a5b","#f6d9d0","#9c3a54"] });
+      }
+    }, 750);
+  }
+
+  envelope.addEventListener("click", openCard);
+  envelope.addEventListener("keydown", (e) => {
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openCard(); }
+  });
+  openBtn.addEventListener("click", openCard);
+</script>
+
+</body>
+</html>
